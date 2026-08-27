@@ -1,0 +1,103 @@
+<scroll-view class="page-scroll" scroll-y>
+<view class="workbench">
+  <view class="hero">
+    <view>
+      <view class="hero-title">客户跟进助手</view>
+      <view class="hero-subtitle">及时跟进，让每条商机都有回应</view>
+    </view>
+    <button class="add-button" bindtap="goAddCustomer">+ 新增客户</button>
+  </view>
+
+  <view class="stats">
+    <view
+      class="stat-card stat-today"
+      data-filter="today"
+      bindtap="goFollowCustomerList"
+      hover-class="stat-card-pressed"
+      hover-start-time="0"
+      hover-stay-time="120"
+    >
+      <view class="stat-number">{{loading && !hasLoadedCustomers ? '—' : todayCount}}</view>
+      <view class="stat-label">今日到期</view>
+    </view>
+    <view
+      class="stat-card stat-week"
+      data-filter="week"
+      bindtap="goFollowCustomerList"
+      hover-class="stat-card-pressed"
+      hover-start-time="0"
+      hover-stay-time="120"
+    >
+      <view class="stat-number">{{loading && !hasLoadedCustomers ? '—' : weekCount}}</view>
+      <view class="stat-label">本周到期</view>
+    </view>
+    <view
+      class="stat-card stat-overdue"
+      data-filter="overdue"
+      bindtap="goFollowCustomerList"
+      hover-class="stat-card-pressed"
+      hover-start-time="0"
+      hover-stay-time="120"
+    >
+      <view class="stat-number">{{loading && !hasLoadedCustomers ? '—' : overdueCount}}</view>
+      <view class="stat-label">已经逾期</view>
+    </view>
+  </view>
+
+  <view class="action-grid">
+    <button
+      class="secondary-button"
+      bindtap="goCustomerList"
+      hover-class="action-button-pressed"
+      hover-start-time="0"
+      hover-stay-time="120"
+    >查看全部客户</button>
+    <button
+      class="secondary-button"
+      loading="{{exporting}}"
+      disabled="{{exporting}}"
+      bindtap="exportCustomers"
+      hover-class="action-button-pressed"
+      hover-start-time="0"
+      hover-stay-time="120"
+    >导出 Excel</button>
+    <button
+      class="secondary-button action-wide"
+      bindtap="enableReminder"
+      loading="{{reminderChecking}}"
+      disabled="{{reminderChecking}}"
+      hover-class="action-button-pressed"
+      hover-start-time="0"
+      hover-stay-time="120"
+    >开启到期提醒</button>
+  </view>
+
+  <view class="section-heading">
+    <view>
+      <view class="section-title">待跟进客户</view>
+      <view class="section-note">按逾期和下次跟进时间排序</view>
+    </view>
+    <text class="section-link" bindtap="goCustomerList">全部 ></text>
+  </view>
+
+  <view wx:if="{{loading && !hasLoadedCustomers}}" class="customer-list skeleton-list">
+    <view class="customer-card skeleton-card" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+      <view class="skeleton-line skeleton-name"></view>
+      <view class="skeleton-line skeleton-detail"></view>
+    </view>
+  </view>
+  <view wx:elif="{{dueCustomers.length}}" class="customer-list">
+    <view class="customer-card {{item.followClass}}" wx:for="{{dueCustomers}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="customer-main">
+        <view class="customer-name">{{item.name}}</view>
+        <view class="customer-product">{{item.product || '暂未填写意向产品'}}</view>
+      </view>
+      <view class="customer-meta">
+        <text class="status-pill">{{item.status || '初步接洽'}}</text>
+        <text class="follow-label">{{item.followMeta.label}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state">暂无七天内待跟进客户</view>
+</view>
+</scroll-view>

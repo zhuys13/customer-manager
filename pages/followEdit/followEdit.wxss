@@ -1,0 +1,16 @@
+.follow-page {
+  padding: calc(env(safe-area-inset-top) + 100rpx) 30rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.page-title { font-size: 40rpx; font-weight: 700; color: #0f172a; }
+.page-note { margin: 10rpx 0 28rpx; color: #64748b; font-size: 24rpx; }
+.form-card { padding: 28rpx; background: #fff; border-radius: 18rpx; box-shadow: 0 6rpx 24rpx rgba(15,23,42,.04); }
+.form-item { margin-bottom: 27rpx; }
+.form-item:last-child { margin-bottom: 0; }
+.label { margin-bottom: 12rpx; color: #334155; font-size: 25rpx; }
+textarea,
+.picker-field { width: 100%; background: #f8fafc; border: 1rpx solid #e2e8f0; border-radius: 12rpx; box-sizing: border-box; font-size: 27rpx; color: #0f172a; }
+textarea { height: 180rpx; min-height: 180rpx; padding: 18rpx 20rpx; line-height: 1.5; }
+.picker-field { height: 76rpx; min-height: 76rpx; padding: 0 20rpx; line-height: 76rpx; }
+.save-button { margin-top: 30rpx; }

@@ -1,0 +1,25 @@
+# WeChat DevTools local settings
+project.private.config.json
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.secret.*
+*.key
+*.pem
+
+# Dependencies
+node_modules/
+cloudfunctions/**/node_modules/
+
+# Generated preview and upload artifacts
+preview-*.png
+preview-*.json
+upload-*.json
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

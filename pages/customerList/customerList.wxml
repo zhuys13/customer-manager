@@ -1,0 +1,67 @@
+<navigation-bar back="{{true}}" background="rgba(245, 247, 250, .96)" color="#0f172a" />
+<scroll-view class="page-scroll" scroll-y>
+<view class="list-page">
+  <view class="page-heading">
+    <view>
+      <view class="page-title">{{filterTitle}}</view>
+      <view class="page-count">共 {{filteredCustomers.length}} 位客户</view>
+    </view>
+    <button class="mini-add" bindtap="goAddCustomer">+ 新增</button>
+  </view>
+
+  <view wx:if="{{followFilter}}" class="follow-filter-banner">
+    <text>当前筛选：{{filterTitle}}</text>
+    <text class="remove-follow-filter" bindtap="clearFollowFilter">查看全部</text>
+  </view>
+
+  <view class="filters">
+    <input class="search-input" value="{{keyword}}" bindinput="onKeywordInput" placeholder="按客户名称搜索" confirm-type="search" />
+    <picker class="status-picker" mode="selector" range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatusChange">
+      <view class="picker-value">{{statuses[statusIndex]}}⌄</view>
+    </picker>
+  </view>
+
+  <view class="filter-actions">
+    <text bindtap="clearFilters">清除筛选</text>
+    <text class="export-link" bindtap="exportCustomers">{{exporting ? '导出中…' : '导出 Excel'}}</text>
+  </view>
+
+  <view wx:if="{{loading && !hasLoadedCustomers}}" class="list-skeleton">
+    <view class="customer-card list-skeleton-card" wx:for="{{[1, 2, 3, 4]}}" wx:key="*this">
+      <view class="list-skeleton-line list-skeleton-title"></view>
+      <view class="list-skeleton-line list-skeleton-wide"></view>
+      <view class="list-skeleton-line list-skeleton-medium"></view>
+    </view>
+  </view>
+  <view wx:elif="{{filteredCustomers.length}}">
+    <view class="swipe-row {{swipedCustomerId === item._id ? 'is-open' : ''}}" wx:for="{{filteredCustomers}}" wx:key="_id">
+      <button
+        class="delete-action"
+        data-id="{{item._id}}"
+        data-name="{{item.name}}"
+        disabled="{{deletingCustomerId === item._id}}"
+        catchtap="confirmDelete"
+      ></button>
+      <image class="delete-icon" src="/assets/trash-black.png" mode="aspectFit" />
+      <view
+        class="customer-card {{item.followClass}}"
+        bindtouchstart="onTouchStart"
+        bindtouchend="onTouchEnd"
+        bindtap="goDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="card-top">
+          <view class="customer-name">{{item.name}}</view>
+          <text class="follow-label">{{item.followMeta.label}}</text>
+        </view>
+        <view class="product">意向产品：{{item.product || '未填写'}}</view>
+        <view class="card-bottom">
+          <text>{{item.contact || '未填写联系人'}}</text>
+          <text class="status-pill">{{item.status || '初步接洽'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:elif="{{hasLoadedCustomers}}" class="empty-state">没有找到符合条件的客户</view>
+</view>
+</scroll-view>

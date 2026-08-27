@@ -1,0 +1,44 @@
+<navigation-bar back="{{true}}" background="rgba(245, 247, 250, .96)" color="#0f172a" />
+<scroll-view class="page-scroll" scroll-y>
+<view class="follow-page">
+  <view class="page-title">新增跟进记录</view>
+  <view class="page-note">{{customerName ? '客户：' + customerName : '记录本次沟通与下次行动'}}</view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <view class="label">沟通日期 <text class="required">*</text></view>
+      <picker mode="date" value="{{communicationDate}}" bindchange="onCommunicationDateChange">
+        <view class="picker-field">{{communicationDate}}⌄</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="label">沟通内容 <text class="required">*</text></view>
+      <textarea value="{{content}}" data-field="content" bindinput="onInput" placeholder="本次沟通了哪些事项？" maxlength="1000" />
+    </view>
+    <view class="form-item">
+      <view class="label">客户反馈</view>
+      <textarea value="{{feedback}}" data-field="feedback" bindinput="onInput" placeholder="记录客户态度、疑问和诉求" maxlength="1000" />
+    </view>
+    <view class="form-item">
+      <view class="label">下次跟进计划 <text class="required">*</text></view>
+      <textarea value="{{nextPlan}}" data-field="nextPlan" bindinput="onInput" placeholder="下一步需要做什么？" maxlength="500" />
+    </view>
+    <view class="form-item">
+      <view class="label">下次跟进时间 <text class="required">*</text></view>
+      <picker mode="date" value="{{nextFollowDate}}" bindchange="onNextDateChange">
+        <view class="picker-field">{{nextFollowDate}}⌄</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="label">更新跟进状态</view>
+      <picker mode="selector" range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="picker-field">{{statuses[statusIndex]}}⌄</view>
+      </picker>
+    </view>
+  </view>
+
+  <button class="primary-button save-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="saveFollow">
+    {{submitting ? '保存中…' : '保存跟进记录'}}
+  </button>
+</view>
+</scroll-view>

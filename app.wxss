@@ -1,0 +1,43 @@
+page {
+  background: #f5f7fa;
+  color: #1f2937;
+  font-size: 28rpx;
+}
+
+.page-scroll {
+  height: 100vh;
+}
+
+.container {
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+button.primary-button {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+}
+
+button.secondary-button {
+  background: #fff;
+  color: #2563eb;
+  border: 1rpx solid #bfdbfe;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+}
+
+button[disabled] {
+  opacity: .6;
+}
+
+.empty-state {
+  padding: 80rpx 24rpx;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.required {
+  color: #dc2626;
+}

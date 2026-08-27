@@ -1,0 +1,15 @@
+{
+  "timeout": 20,
+  "permissions": {
+    "openapi": [
+      "subscribeMessage.send"
+    ]
+  },
+  "triggers": [
+    {
+      "name": "dailyFollowReminder",
+      "type": "timer",
+      "config": "0 */5 9 * * * *"
+    }
+  ]
+}

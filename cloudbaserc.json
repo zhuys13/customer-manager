@@ -1,0 +1,27 @@
+{
+  "envId": "cloud1-d4gclmvnz63861448",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    {
+      "name": "customerData",
+      "timeout": 3,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "installDependency": true
+    },
+    {
+      "name": "sendFollowReminders",
+      "timeout": 20,
+      "runtime": "Nodejs16.13",
+      "handler": "index.main",
+      "installDependency": true,
+      "triggers": [
+        {
+          "name": "dailyFollowReminder",
+          "type": "timer",
+          "config": "0 */5 9 * * * *"
+        }
+      ]
+    }
+  ]
+}

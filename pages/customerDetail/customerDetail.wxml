@@ -1,0 +1,70 @@
+<navigation-bar back="{{true}}" background="rgba(245, 247, 250, .96)" color="#0f172a" />
+<scroll-view class="page-scroll" scroll-y>
+<view class="detail-page">
+  <view wx:if="{{loading && !hasLoadedCustomer}}" class="header-card detail-skeleton-card">
+    <view class="detail-skeleton-line detail-skeleton-title"></view>
+    <view class="detail-skeleton-line detail-skeleton-short"></view>
+    <view class="detail-skeleton-line detail-skeleton-wide"></view>
+  </view>
+  <block wx:else>
+  <view class="header-card">
+    <view class="header-main">
+      <view>
+        <view class="customer-name">{{customer.name}}</view>
+        <view class="customer-subtitle">{{customer.group || '未填写课题组'}}</view>
+      </view>
+      <text class="status-pill">{{customer.status || '初步接洽'}}</text>
+    </view>
+    <view class="next-follow {{customer.followClass}}">
+      <text>下次跟进</text>
+      <text>{{customer.nextFollowDateText}} · {{customer.followMeta.label}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">基础信息</view>
+  <view class="info-card">
+    <view class="info-row"><text class="info-label">联系人</text><text>{{customer.contact || '未填写'}}</text></view>
+    <view class="info-row" bindtap="callCustomer"><text class="info-label">联系电话</text><text class="phone">{{customer.phone || '未填写'}}</text></view>
+    <view class="info-row"><text class="info-label">公司地址</text><text>{{customer.address || '未填写'}}</text></view>
+    <view class="info-row"><text class="info-label">客户来源</text><text>{{customer.source || '未填写'}}</text></view>
+    <view class="info-row"><text class="info-label">意向产品</text><text>{{customer.product || '未填写'}}</text></view>
+    <view class="info-row"><text class="info-label">跟进周期</text><text>{{customer.followCycle ? customer.followCycle + ' 天' : '未设置'}}</text></view>
+    <view class="info-row info-remark"><text class="info-label">备注</text><text>{{customer.remark || '无'}}</text></view>
+  </view>
+  </block>
+
+  <view class="section-heading">
+    <view class="section-title">历史跟进记录</view>
+    <text class="record-count">{{hasLoadedRecords ? followRecords.length + ' 条' : '加载中'}}</text>
+  </view>
+  <view wx:if="{{loading && !hasLoadedRecords}}" class="record-skeleton-list">
+    <view class="record-card record-skeleton-card" wx:for="{{[1, 2]}}" wx:key="*this">
+      <view class="detail-skeleton-line detail-skeleton-short"></view>
+      <view class="detail-skeleton-line detail-skeleton-wide"></view>
+      <view class="detail-skeleton-line detail-skeleton-medium"></view>
+    </view>
+  </view>
+  <view wx:elif="{{followRecords.length}}" class="timeline">
+    <view class="record" wx:for="{{followRecords}}" wx:key="_id">
+      <view class="timeline-dot"></view>
+      <view class="record-card">
+        <view class="record-head">
+          <text class="record-date">{{item.communicationDateText}}</text>
+          <text class="status-pill">{{item.status}}</text>
+        </view>
+        <view class="record-block"><text class="record-label">沟通内容</text><text>{{item.content}}</text></view>
+        <view class="record-block" wx:if="{{item.feedback}}"><text class="record-label">客户反馈</text><text>{{item.feedback}}</text></view>
+        <view class="record-block" wx:if="{{item.nextPlan}}"><text class="record-label">下次计划</text><text>{{item.nextPlan}}</text></view>
+        <view class="record-next">下次跟进：{{item.nextFollowDateText || '未设置'}}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:elif="{{hasLoadedRecords}}" class="empty-state">暂无跟进记录</view>
+
+  <view class="bottom-spacer"></view>
+</view>
+</scroll-view>
+<view class="bottom-actions">
+  <button class="secondary-button" bindtap="editCustomer">编辑客户信息</button>
+  <button class="primary-button" bindtap="addFollow">新增跟进记录</button>
+</view>
